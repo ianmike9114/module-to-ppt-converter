@@ -7,7 +7,7 @@ Teachers who need a week of lesson slides from a topic or from a module they alr
 1. Slide text is 10 to 14 pt, too small to read from the back of a classroom. Long text can run off the slide.
 2. The correct answer is marked on the quiz slide that learners see.
 3. The teacher cannot check or correct the AI's text before the file downloads.
-4. The PDF reader is outdated and does not start on current Node versions.
+4. The PDF reader fails on small files held in shared memory, so its test fails.
 5. The image step uses an old preview model. When images fail, the teacher is not told. Five full-size images can also pass Vercel's 4.5 MB limit.
 6. A long module is cut at 6,000 characters without telling the teacher.
 7. Typing "Grade 11" prints "Grade Grade 11" on the cover.
