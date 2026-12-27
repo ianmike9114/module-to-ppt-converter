@@ -14,7 +14,7 @@ Open **http://127.0.0.1:3000** (use `127.0.0.1`, not `localhost`, so the Canva s
 
 | Env var | Required | Where to get it |
 |---|---|---|
-| `APP_PASSWORD` | yes | make up a passphrase of 12+ characters, see "Access and limits" |
+| `APP_PASSWORD` | yes | make up a password of 8+ characters, see "Access and limits" |
 | `GROQ_API_KEY` | yes | console.groq.com |
 | `GEMINI_API_KEY` | no (needed for AI pictures) | aistudio.google.com |
 | `GEMINI_IMAGE_MODEL` | no (pictures stay off without it) | see "AI pictures" |
@@ -31,7 +31,7 @@ The app spends the owner's Groq and Gemini quota, so nothing but the login page 
 **Set it up on Vercel, before deploying this code:**
 
 1. Vercel dashboard → this project → **Settings → Environment Variables**.
-2. Add `APP_PASSWORD` with a passphrase of 12 or more characters, for the Production environment.
+2. Add `APP_PASSWORD` with a password of 8 or more characters, for the Production environment.
 3. Deploy, then share the password with co-teachers privately.
 
 Without a valid `APP_PASSWORD` nobody can get in: the API answers 503, and signing in shows "no access password set up yet".

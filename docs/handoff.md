@@ -21,7 +21,7 @@ Owner approved the upgrade and audit on 2026-12-27. Choices made for the owner:
 | T4 review, audit, docs | done; see `docs/audit-report.md`. The reviewer's findings were fixed after the audit, with tests |
 
 ## Before going live (owner)
-1. Set `APP_PASSWORD` (12+ characters) in Vercel. Without it nobody can sign in.
+1. Set `APP_PASSWORD` (8+ characters) in Vercel. Without it nobody can sign in.
 2. Approve the push and deploy.
 3. Make one real 5-day lesson: live Groq writing was not tested, because the local key is blank.
 

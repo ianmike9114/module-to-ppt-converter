@@ -7,6 +7,8 @@ const PASSWORD = 'correct horse battery';
 test('short or missing passwords count as not configured', () => {
   assert.strictEqual(isPasswordConfigured(undefined), false);
   assert.strictEqual(isPasswordConfigured('short'), false);
+  assert.strictEqual(isPasswordConfigured('a'.repeat(7)), false);
+  assert.strictEqual(isPasswordConfigured('a'.repeat(8)), true);
   assert.strictEqual(isPasswordConfigured(PASSWORD), true);
 });
 
