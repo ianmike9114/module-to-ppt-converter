@@ -55,7 +55,7 @@ Not fitting or not for this mode: 2, 6, 7, 8, 9, 10, 11, 12, 15, 18, 20, 21, 22,
 - A very long lesson could tie up the server (a 200,000 character box ran for minutes). Lessons over 60,000 characters are now refused in plain words. `lib/pptx/request.js`; test "build request: a lesson too long to lay out in time is refused in plain words".
 - `.txt` modules saved as ANSI or Unicode lost the ñ or became unreadable. `lib/extractText.js`; test "reads .txt saved by Windows as ANSI or Unicode, keeping the ñ".
 
-## Needs ian's OK
+## Needs the owner's OK
 None.
 
 ## Open
