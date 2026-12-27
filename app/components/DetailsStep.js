@@ -101,7 +101,7 @@ export default function DetailsStep({ details, update, file, onFile, fileKey, op
             />
             {long && (
               <div className={styles.warn} role="status">
-                This module is long. Only the first {options.maxModuleChars.toLocaleString("en-PH")} characters will be used. To cover the rest, make a second lesson.
+                This module is long. Only about the first {options.maxModuleChars.toLocaleString("en-PH")} characters will be used. To cover the rest, make a second lesson.
               </div>
             )}
           </div>

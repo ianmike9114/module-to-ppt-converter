@@ -281,7 +281,6 @@ export default function App() {
               openDays={openDays}
               toggleDay={toggleDay}
               truncated={truncated}
-              maxModuleChars={options.maxModuleChars}
               onBack={() => go("details")}
               onSubmit={makeFile}
             />

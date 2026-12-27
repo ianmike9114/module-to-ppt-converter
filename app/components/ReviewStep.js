@@ -1,7 +1,7 @@
 import styles from "../page.module.css";
 import Field from "./Field";
 
-export default function ReviewStep({ form, change, problem, openDays, toggleDay, truncated, maxModuleChars, onBack, onSubmit }) {
+export default function ReviewStep({ form, change, problem, openDays, toggleDay, truncated, onBack, onSubmit }) {
   // Each helper copies only the part that changed.
   const setTop = (key) => (value) => change((f) => ({ ...f, [key]: value }));
   const setDay = (d, patch) => change((f) => ({ ...f, days: f.days.map((day, i) => (i === d ? { ...day, ...patch(day) } : day)) }));
@@ -15,7 +15,7 @@ export default function ReviewStep({ form, change, problem, openDays, toggleDay,
       <div className={styles.warn}>AI can be wrong. Check facts, spelling and the correct quiz answers before you teach this.</div>
       {truncated && (
         <div className={styles.warn} role="status">
-          Your module was shortened to the first {maxModuleChars.toLocaleString("en-PH")} characters. Check that nothing important is missing.
+          Your module was too long for the AI to read at once, so only the first part was used. Check that nothing important is missing.
         </div>
       )}
 

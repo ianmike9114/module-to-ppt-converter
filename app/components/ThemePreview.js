@@ -13,7 +13,8 @@ const T = (x, y, w, h, text, size, color, o = {}) => ({ x, y, w, h, text, size, 
 
 const header = (x, w) => [
   R(x, 0.3, w, 1.2, "FFFFFF"),
-  T(x, 0.42, w, 1, "School name and logos", 28, "1A1A1A", { bold: 1, align: "center", valign: "middle" }),
+  T(x, 0.36, w, 0.55, "Anonang National High School", 26, "1A1A1A", { bold: 1, align: "center", valign: "middle" }),
+  T(x, 0.9, w, 0.5, "Anonang, San Fabian, Pangasinan", 22, "1A1A1A", { align: "center", valign: "middle" }),
 ];
 
 const INFO = ["Subject  |  Grade level", "Days and hours"];

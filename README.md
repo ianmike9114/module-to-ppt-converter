@@ -44,7 +44,7 @@ Without a valid `APP_PASSWORD` nobody can get in: the API answers 503, and signi
 | `generate-images` | 50 per 10 minutes (one request per picture) |
 | `canva/import` | 10 per 10 minutes |
 | `parse-module`, `build-pptx` | 30 per 10 minutes |
-| Login attempts | 10 per 15 minutes |
+| Login attempts | 30 per 15 minutes |
 | Other API routes | 300 per 10 minutes |
 | Upload, deck and Canva request size | 4.5 MB (Vercel's own cap) |
 | `generate-module` request size | 1 MB; subject, grade, topic 200 characters each |

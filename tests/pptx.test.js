@@ -199,3 +199,21 @@ test('a heading is never left alone at the bottom of a page', () => {
   const pages = paginate([line('one'), line('two'), line('three'), line('Day by day', { keep: true }), line(tall)], box);
   for (const page of pages) assert.ok(!page.at(-1).keep, `stranded: ${page.at(-1).text}`);
 });
+
+test('the competency is printed once even when the AI repeats it as a goal', async () => {
+  const data = sample();
+  data.meta.competency = 'Explain how faults generate earthquakes.';
+  data.expectations = ['explain how faults generate  earthquakes', 'Tell the focus from the epicenter.'];
+  const { slides } = await open(data, { theme: 'araw' });
+  const week = squash(slides.filter((s) => s.text.includes('This week')).map((s) => s.text).join('')).toLowerCase();
+  assert.strictEqual(week.split('explainhowfaultsgenerateearthquakes').length - 1, 1);
+  assert.match(week, /tellthefocus/);
+});
+
+test('the teacher script is on the day opener only, not repeated on every lesson slide', async () => {
+  const data = sample();
+  data.days[0].teacherNotes = 'UNIQUE SCRIPT for day one.';
+  const { slides } = await open(data, { theme: 'araw' });
+  assert.strictEqual(slides.filter((s) => s.notes.includes('UNIQUE SCRIPT')).length, 1);
+  assert.ok(slides.every((s) => s.notes.trim()));
+});

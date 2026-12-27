@@ -33,3 +33,7 @@ test('IPs and buckets are counted separately', () => {
 test('pictures are asked for one at a time, so they get a higher limit', () => {
   assert.strictEqual(ruleFor('/api/generate-images').limit, 50);
 });
+
+test('a whole faculty can sign in from one school connection', () => {
+  assert.ok(ruleFor('/api/login').limit >= 30);
+});
