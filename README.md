@@ -1,6 +1,6 @@
-# Module → PPT Converter
+# DepEd PPT Generator
 
-Turns a DepEd learning module (uploaded `.docx`/`.txt` or pasted text) or just a topic into a 4–5 day PowerPoint lesson deck, split into 1–2 hour daily sessions. Groq writes the content, Gemini makes optional per-day images, and `pptxgenjs` builds the slides. Optionally, the finished deck opens straight in Canva for restyling.
+Turns a learning module (`.docx`, `.pdf`, `.txt` or pasted text) or just a topic into a 1 to 5 day PowerPoint lesson. Groq writes the lesson, the teacher checks and edits it, and `pptxgenjs` builds editable slides in one of three themes (Araw, Pisara, Dagat) with speaker notes and an answer key at the end. The finished deck can also open in Canva.
 
 ## Setup
 
@@ -16,7 +16,8 @@ Open **http://127.0.0.1:3000** (use `127.0.0.1`, not `localhost`, so the Canva s
 |---|---|---|
 | `APP_PASSWORD` | yes | make up a passphrase of 12+ characters, see "Access and limits" |
 | `GROQ_API_KEY` | yes | console.groq.com |
-| `GEMINI_API_KEY` | no (images skipped without it) | aistudio.google.com |
+| `GEMINI_API_KEY` | no (needed for AI pictures) | aistudio.google.com |
+| `GEMINI_IMAGE_MODEL` | no (pictures stay off without it) | see "AI pictures" |
 | `CANVA_CLIENT_ID`, `CANVA_CLIENT_SECRET` | no (enables "Open in Canva") | Canva developer portal, see below |
 | `CANVA_REDIRECT_URI` | with Canva | `http://127.0.0.1:3000/api/canva/callback` locally |
 | `CANVA_SESSION_SECRET` | with Canva | any random 32+ character string |
@@ -39,7 +40,8 @@ Without a valid `APP_PASSWORD` nobody can get in: the API answers 503, and signi
 
 | Limit (per IP address) | Value |
 |---|---|
-| `generate-module`, `generate-images` | 10 requests per 10 minutes |
+| `generate-module` | 10 requests per 10 minutes |
+| `generate-images` | 50 per 10 minutes (one request per picture) |
 | `canva/import` | 10 per 10 minutes |
 | `parse-module`, `build-pptx` | 30 per 10 minutes |
 | Login attempts | 10 per 15 minutes |
@@ -54,6 +56,10 @@ These rate limits are kept in server memory, so they reset whenever Vercel start
 
 **Optional, free, stronger limit:** the Vercel Hobby plan includes one Firewall rate-limit rule, which survives restarts. Dashboard → project → **Firewall → Configure → New Rule**: if Request Path starts with `/api/`, then Rate Limit, Fixed Window, 60 seconds, 100 requests, key IP, default 429. Then **Review Changes → Publish**.
 
+## AI pictures
+
+Off by default. The old model was shut down by Google, and Google's price page lists current image models as paid. To turn pictures on, check the price of a current image model at https://ai.google.dev/gemini-api/docs/pricing, then set `GEMINI_IMAGE_MODEL` to its id. If billing is on for that key, every picture costs money.
+
 ## "Open in Canva" setup
 
 1. Go to [canva.com/developers](https://www.canva.com/developers/integrations/connect-api) → **Create an integration** → choose **Public** (the type can't be changed later).
@@ -67,7 +73,7 @@ These rate limits are kept in server memory, so they reset whenever Vercel start
 - `npm run dev`: dev server
 - `npm test`: unit tests for access, limits and helpers (`node:test`, no network)
 - `npm run build` / `npm start`: production build
-- `node scripts/test-pptx.js`: writes a sample deck to `scripts/test-output.pptx`
+- `node scripts/test-pptx.js`: writes sample decks to `scripts/`
 
 ## Deploy
 
