@@ -127,3 +127,14 @@
   font-size: 0.85rem;
   opacity: 0.75;
 }
+
+.signOut {
+  display: block;
+  margin-top: 1rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #555;
+  text-decoration: underline;
+  cursor: pointer;
+}

@@ -14,6 +14,7 @@ Open **http://127.0.0.1:3000** (use `127.0.0.1`, not `localhost`, so the Canva s
 
 | Env var | Required | Where to get it |
 |---|---|---|
+| `APP_PASSWORD` | yes | make up a passphrase of 12+ characters, see "Access and limits" |
 | `GROQ_API_KEY` | yes | console.groq.com |
 | `GEMINI_API_KEY` | no (images skipped without it) | aistudio.google.com |
 | `CANVA_CLIENT_ID`, `CANVA_CLIENT_SECRET` | no (enables "Open in Canva") | Canva developer portal, see below |
@@ -21,6 +22,37 @@ Open **http://127.0.0.1:3000** (use `127.0.0.1`, not `localhost`, so the Canva s
 | `CANVA_SESSION_SECRET` | with Canva | any random 32+ character string |
 
 All keys are server-side only. People using the hosted app never need their own keys.
+
+## Access and limits
+
+The app spends the owner's Groq and Gemini quota, so nothing but the login page works without the shared password. Everyone types it once per device; the sign-in lasts 30 days.
+
+**Set it up on Vercel, before deploying this code:**
+
+1. Vercel dashboard → this project → **Settings → Environment Variables**.
+2. Add `APP_PASSWORD` with a passphrase of 12 or more characters, for the Production environment.
+3. Deploy, then share the password with co-teachers privately.
+
+Without a valid `APP_PASSWORD` nobody can get in: the API answers 503, and signing in shows "no access password set up yet".
+
+**If the password leaks:** change `APP_PASSWORD` and redeploy. That signs everyone out on all devices. "Sign out" only affects the browser it is clicked in.
+
+| Limit (per IP address) | Value |
+|---|---|
+| `generate-module`, `generate-images` | 10 requests per 10 minutes |
+| `canva/import` | 10 per 10 minutes |
+| `parse-module`, `build-pptx` | 30 per 10 minutes |
+| Login attempts | 10 per 15 minutes |
+| Other API routes | 300 per 10 minutes |
+| Upload, deck and Canva request size | 4.5 MB (Vercel's own cap) |
+| `generate-module` request size | 1 MB; subject, grade, topic 200 characters each |
+| `generate-images` request size | 256 KB; at most 5 days |
+
+Co-teachers on one school connection share an IP address, so they share these limits. Edit them in `lib/rateLimit.js` and `lib/body.js`.
+
+These rate limits are kept in server memory, so they reset whenever Vercel starts a fresh instance. They catch runaway use by signed-in people; the password is the real protection.
+
+**Optional, free, stronger limit:** the Vercel Hobby plan includes one Firewall rate-limit rule, which survives restarts. Dashboard → project → **Firewall → Configure → New Rule**: if Request Path starts with `/api/`, then Rate Limit, Fixed Window, 60 seconds, 100 requests, key IP, default 429. Then **Review Changes → Publish**.
 
 ## "Open in Canva" setup
 
@@ -33,7 +65,7 @@ All keys are server-side only. People using the hosted app never need their own 
 ## Scripts
 
 - `npm run dev`: dev server
-- `npm test`: unit tests for the Canva helpers (`node:test`, no network)
+- `npm test`: unit tests for access, limits and helpers (`node:test`, no network)
 - `npm run build` / `npm start`: production build
 - `node scripts/test-pptx.js`: writes a sample deck to `scripts/test-output.pptx`
 

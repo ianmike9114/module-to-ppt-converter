@@ -117,6 +117,11 @@ export default function Home() {
     }
   }
 
+  async function handleSignOut() {
+    await fetch("/api/logout", { method: "POST" }).catch(() => {});
+    window.location.assign("/login");
+  }
+
   async function handleOpenInCanva() {
     setCanvaError("");
     setCanvaUrl("");
@@ -230,6 +235,10 @@ export default function Home() {
 
       {status && <div className={styles.status}>{status}</div>}
       {error && <div className={styles.error}>{error}</div>}
+
+      <button type="button" className={styles.signOut} onClick={handleSignOut}>
+        Sign out
+      </button>
 
       {deck && (
         <div className={styles.canvaPanel}>

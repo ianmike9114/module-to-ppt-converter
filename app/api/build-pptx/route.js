@@ -1,12 +1,17 @@
 import { buildLessonPptx } from '@/lib/pptxTemplate';
+import { BODY_LIMITS, bodyErrorResponse, readJson } from '@/lib/body';
 
 export async function POST(request) {
   try {
-    const body = await request.json();
+    const body = await readJson(request, BODY_LIMITS.buildPptx);
     const { moduleData, images } = body;
 
     if (!moduleData || !Array.isArray(moduleData.days)) {
       return Response.json({ error: 'moduleData with a "days" array is required.' }, { status: 400 });
+    }
+
+    if (moduleData.days.length > 5 || (images != null && (!Array.isArray(images) || images.length > 5))) {
+      return Response.json({ error: 'A deck can have at most 5 days and 5 images.' }, { status: 400 });
     }
 
     const buffer = await buildLessonPptx(moduleData, images || []);
@@ -20,6 +25,8 @@ export async function POST(request) {
       },
     });
   } catch (error) {
+    const bodyError = bodyErrorResponse(error);
+    if (bodyError) return bodyError;
     console.error('build-pptx error:', error);
     return Response.json({ error: error.message || 'Failed to build presentation.' }, { status: 500 });
   }

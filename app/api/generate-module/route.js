@@ -1,12 +1,22 @@
 import { generateDaySplitModule } from '@/lib/groq';
+import { BODY_LIMITS, bodyErrorResponse, readJson } from '@/lib/body';
+
+const MAX_FIELD_CHARS = 200;
 
 export async function POST(request) {
   try {
-    const body = await request.json();
+    const body = await readJson(request, BODY_LIMITS.generateModule);
     const { subject, gradeLevel, topic, totalDays, hoursPerDay, existingContent } = body;
 
     if (!subject || !gradeLevel || !topic) {
       return Response.json({ error: 'subject, gradeLevel, and topic are required.' }, { status: 400 });
+    }
+
+    if ([subject, gradeLevel, topic].some((field) => typeof field !== 'string' || field.length > MAX_FIELD_CHARS)) {
+      return Response.json({ error: `subject, gradeLevel, and topic must be text of at most ${MAX_FIELD_CHARS} characters.` }, { status: 400 });
+    }
+    if (existingContent != null && typeof existingContent !== 'string') {
+      return Response.json({ error: 'existingContent must be text.' }, { status: 400 });
     }
 
     const days = Number(totalDays) || 5;
@@ -37,6 +47,8 @@ export async function POST(request) {
 
     return Response.json({ data, model, fallback });
   } catch (error) {
+    const bodyError = bodyErrorResponse(error);
+    if (bodyError) return bodyError;
     console.error('generate-module error:', error);
     return Response.json({ error: error.message || 'Failed to generate lesson deck content.' }, { status: 500 });
   }
