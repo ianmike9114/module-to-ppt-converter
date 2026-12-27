@@ -14,6 +14,13 @@ test('reads .txt as utf-8', async () => {
   assert.strictEqual(await extractModuleText('notes.txt', Buffer.from('  Aralin 1  ')), 'Aralin 1');
 });
 
+test('reads .txt saved by Windows as ANSI or Unicode, keeping the ñ', async () => {
+  const ansi = Buffer.from('Niño at Señora', 'latin1');
+  assert.strictEqual(await extractModuleText('a.txt', ansi), 'Niño at Señora');
+  const unicode = Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from('Niño', 'utf16le')]);
+  assert.strictEqual(await extractModuleText('a.txt', unicode), 'Niño');
+});
+
 test('rejects unsupported file types instead of sending binary to the AI', async () => {
   await assert.rejects(extractModuleText('slides.pptx', Buffer.from('PK...')), /\.docx, \.pdf, or \.txt/);
 });

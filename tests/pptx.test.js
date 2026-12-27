@@ -177,6 +177,13 @@ test('build request: theme, images, lesson errors and defaults', () => {
   assert.strictEqual(parseBuildRequest({ moduleData, schoolHeader: false }, ok).options.schoolHeader, false);
 });
 
+test('build request: a lesson too long to lay out in time is refused in plain words', () => {
+  const moduleData = sample({ days: 5 });
+  assert.ok(parseBuildRequest({ moduleData }, () => []).options);
+  moduleData.days[0].content.sections[0].paragraphs = ['z'.repeat(70000)];
+  assert.match(parseBuildRequest({ moduleData }, () => []).error, /too long/i);
+});
+
 test('lines with a span stay together on one page', () => {
   const box = { font: 'Calibri', width: 8, height: 3.6 };
   const group = (name, count) => [{ text: name, size: 24, keep: true, span: count },
