@@ -29,3 +29,7 @@ test('IPs and buckets are counted separately', () => {
   assert.strictEqual(hit('two', a, 0).allowed, true);
   assert.strictEqual(hit('one', b, 0).allowed, true);
 });
+
+test('pictures are asked for one at a time, so they get a higher limit', () => {
+  assert.strictEqual(ruleFor('/api/generate-images').limit, 50);
+});

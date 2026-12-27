@@ -21,3 +21,8 @@ test('rejects unsupported file types instead of sending binary to the AI', async
 test('rejects a PDF with no extractable text (scanned images)', async () => {
   await assert.rejects(extractModuleText('scan.pdf', Buffer.from('%PDF-1.4 not really')), /PDF/);
 });
+
+test('a damaged Word file gives a plain message', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  await assert.rejects(extractModuleText('module.docx', Buffer.from('not a zip')), /Could not read this Word file/);
+});

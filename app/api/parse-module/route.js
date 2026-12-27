@@ -15,7 +15,12 @@ export async function POST(request) {
     const raw = await readBody(request, BODY_LIMITS.upload);
 
     if (contentType.includes('multipart/form-data')) {
-      const formData = await new Response(raw, { headers: { 'Content-Type': contentType } }).formData();
+      let formData;
+      try {
+        formData = await new Response(raw, { headers: { 'Content-Type': contentType } }).formData();
+      } catch {
+        return Response.json({ error: 'The upload did not arrive complete, so please choose the file again.' }, { status: 400 });
+      }
       const file = formData.get('file');
       if (!file || typeof file === 'string') {
         return Response.json({ error: 'No file uploaded.' }, { status: 400 });
@@ -37,11 +42,14 @@ export async function POST(request) {
     } catch {
       return Response.json({ error: 'Request body must be valid JSON.' }, { status: 400 });
     }
-    return Response.json({ extractedText: String(text || '').trim().slice(0, MAX_TEXT_CHARS) });
+    if (text != null && typeof text !== 'string') {
+      return Response.json({ error: 'The pasted module must be plain text.' }, { status: 400 });
+    }
+    return Response.json({ extractedText: (text || '').trim().slice(0, MAX_TEXT_CHARS) });
   } catch (error) {
     const bodyError = bodyErrorResponse(error);
     if (bodyError) return bodyError;
     console.error('parse-module error:', error);
-    return Response.json({ error: error.message || 'Failed to parse module.' }, { status: 500 });
+    return Response.json({ error: 'The module could not be read, so please try again.' }, { status: 500 });
   }
 }
